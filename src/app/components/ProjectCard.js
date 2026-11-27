@@ -2,7 +2,7 @@
 
 import { ExternalLink, FileText } from 'lucide-react';
 
-export default function ProjectCard({ title, date, presentation, publication, description, tags, liveLink, pdfLink, imageUrl, imagePosition = 'center' }) {
+export default function ProjectCard({ title, date, presentation, description, tags, liveLink, pdfLink, imageUrl, imagePosition = 'center' }) {
   return (
     <div className="project-card">
       <div className="project-image-container">
@@ -24,13 +24,14 @@ export default function ProjectCard({ title, date, presentation, publication, de
       </div>
       <div className="project-content">
         <h3 className="project-title">{title}</h3>
-        {(date || presentation || publication) && (
+        {(date || presentation) && (
           <div 
             style={{ 
-              display: 'flex', 
-              flexDirection: 'column',
-              gap: '0.25rem',
-              marginBottom: '0.75rem'
+              display: 'flex',
+              gap: '0.6rem',
+              alignItems: 'center',
+              marginBottom: '0.75rem',
+              flexWrap: 'wrap'
             }}
           >
             {date && (
@@ -46,6 +47,9 @@ export default function ProjectCard({ title, date, presentation, publication, de
                 {date}
               </span>
             )}
+            {date && presentation && (
+              <span style={{ width: '3px', height: '3px', borderRadius: '50%', background: 'var(--text-muted)' }} />
+            )}
             {presentation && (
               <span 
                 className="project-presentation-badge" 
@@ -58,24 +62,10 @@ export default function ProjectCard({ title, date, presentation, publication, de
                   border: '1px solid var(--border-color)', 
                   fontFamily: 'var(--font-display)', 
                   fontWeight: '600',
-                  letterSpacing: '0.01em',
-                  alignSelf: 'flex-start'
+                  letterSpacing: '0.01em'
                 }}
               >
                 {presentation}
-              </span>
-            )}
-            {publication && (
-              <span
-                className="project-publication"
-                style={{
-                  fontSize: '0.8rem',
-                  color: 'var(--text-secondary)',
-                  fontFamily: 'var(--font-display)',
-                  fontWeight: '500'
-                }}
-              >
-                Published in {publication}
               </span>
             )}
           </div>
